@@ -2,9 +2,865 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=project-overview.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随手播 · 政府消费补贴O2O平台 · 项目概览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #1a56db;
+    --primary-light: #ebf1ff;
+    --secondary: #0ea5e9;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --dark: #1e293b;
+    --mid: #475569;
+    --light: #f1f5f9;
+    --border: #e2e8f0;
+    --white: #ffffff;
+  }
+  body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    background: #f0f4fa;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1a56db 50%, #0ea5e9 100%);
+    color: white;
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 200px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .header p {
+    font-size: 16px;
+    opacity: 0.85;
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-highlight {
+    background: rgba(245,158,11,0.25);
+    border-left: 3px solid var(--accent);
+    padding: 12px 20px;
+    margin-top: 24px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative; z-index: 1;
+  }
+  /* Layout */
+  .container { max-width: 1280px; margin: 0 auto; padding: 32px 24px 60px; }
+  .section { margin-bottom: 40px; }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 32px; height: 32px;
+    background: var(--primary-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  /* Grid cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width:900px){.grid-3,.grid-4{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 24px rgba(26,86,219,0.1); }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--primary);
+    flex-shrink: 0;
+  }
+
+  /* Participant cards */
+  .participant-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .participant-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    border-radius: 4px 0 0 4px;
+  }
+  .p-gov::before { background: #6366f1; }
+  .p-state::before { background: #0ea5e9; }
+  .p-us::before { background: var(--primary); }
+  .p-supply::before { background: var(--success); }
+  .p-user::before { background: var(--accent); }
+
+  .p-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .p-gov .p-badge { background: #ede9fe; color: #6366f1; }
+  .p-state .p-badge { background: #e0f2fe; color: #0ea5e9; }
+  .p-us .p-badge { background: var(--primary-light); color: var(--primary); }
+  .p-supply .p-badge { background: #d1fae5; color: #10b981; }
+  .p-user .p-badge { background: #fef3c7; color: #d97706; }
+  .p-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .p-list { list-style: none; padding: 0; }
+  .p-list li { font-size: 13.5px; color: var(--mid); padding: 3px 0; display: flex; gap: 6px; }
+  .p-list li::before { content: '›'; color: var(--primary); font-weight: 700; }
+
+  /* Flow chart */
+  .flow-wrap {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: var(--primary-light);
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--primary);
+    text-align: center;
+    min-width: 110px;
+    white-space: nowrap;
+  }
+  .flow-step.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .flow-arrow {
+    font-size: 20px;
+    color: #94a3b8;
+    padding: 0 6px;
+  }
+
+  /* Capability cards */
+  .cap-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cap-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin: 0 auto 14px;
+  }
+  .cap-1 .cap-icon { background: #ede9fe; }
+  .cap-2 .cap-icon { background: #fef3c7; }
+  .cap-3 .cap-icon { background: #d1fae5; }
+  .cap-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .cap-sub { font-size: 13px; color: var(--mid); margin-bottom: 14px; }
+  .cap-essence {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .cap-1 .cap-essence { background: #ede9fe; color: #6366f1; }
+  .cap-2 .cap-essence { background: #fef3c7; color: #d97706; }
+  .cap-3 .cap-essence { background: #d1fae5; color: #059669; }
+  .cap-list { list-style: none; padding: 0; margin-bottom: 16px; text-align: left; }
+  .cap-list li { font-size: 13px; color: var(--mid); padding: 3px 0; display: flex; gap: 6px; }
+  .cap-list li::before { content: '✓'; color: var(--success); font-weight: 700; }
+
+  /* KPI */
+  .kpi-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .kpi-val {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 10px 0 6px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .kpi-label { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+  .kpi-desc { font-size: 12px; color: #94a3b8; }
+  .kpi-badge { font-size: 12px; background: #fef3c7; color: #d97706; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+
+  /* Weekly ops */
+  .week-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media(max-width:800px){.week-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:500px){.week-grid{grid-template-columns:1fr;}}
+  .week-card {
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid var(--border);
+  }
+  .week-card.w1 { background: #eff6ff; border-color: #bfdbfe; }
+  .week-card.w2 { background: #fef3c7; border-color: #fde68a; }
+  .week-card.w3 { background: #d1fae5; border-color: #a7f3d0; }
+  .week-day { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .week-card.w1 .week-day { color: #2563eb; }
+  .week-card.w2 .week-day { color: #d97706; }
+  .week-card.w3 .week-day { color: #059669; }
+  .week-items { list-style: none; padding: 0; }
+  .week-items li { font-size: 13px; color: var(--mid); padding: 2px 0; }
+
+  /* Revenue */
+  .rev-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .rev-num {
+    width: 32px; height: 32px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .rev-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .rev-body p { font-size: 13px; color: var(--mid); }
+
+  /* Moat */
+  .moat-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .moat-icon { font-size: 28px; margin-bottom: 10px; }
+  .moat-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .moat-desc { font-size: 13px; color: var(--mid); }
+
+  /* Risk */
+  .risk-card {
+    background: #fff5f5;
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1px solid #fecaca;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .risk-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .risk-title { font-size: 14px; font-weight: 700; color: var(--danger); margin-bottom: 4px; }
+  .risk-desc { font-size: 13px; color: #7f1d1d; }
+
+  /* Strategy */
+  .strategy-banner {
+    background: linear-gradient(135deg, #1e3a8a, #1a56db);
+    border-radius: 16px;
+    padding: 32px;
+    color: white;
+    text-align: center;
+  }
+  .strategy-banner h3 { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+  .strategy-arrow { font-size: 36px; margin: 16px 0; }
+  .strategy-from, .strategy-to {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .strategy-from { background: rgba(255,255,255,0.15); }
+  .strategy-to { background: var(--accent); color: var(--dark); }
+  .strategy-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .strategy-tag {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 13px;
+  }
+
+  /* Positioning */
+  .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px){.pos-grid{grid-template-columns:1fr;}}
+  .pos-no {
+    background: #fff5f5;
+    border: 1.5px dashed #fca5a5;
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .pos-yes {
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .pos-tag { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .pos-no .pos-tag { color: var(--danger); }
+  .pos-yes .pos-tag { color: var(--success); }
+  .pos-item { font-size: 14px; padding: 3px 0; }
+  .pos-no .pos-item { color: #7f1d1d; }
+  .pos-yes .pos-item { font-weight: 600; color: #14532d; font-size: 16px; }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--border); margin: 8px 0 28px; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+
+  /* Flow Flows */
+  .biz-flows { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width:700px){.biz-flows{grid-template-columns:1fr;}}
+  .flow-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .flow-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fc-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .fc-green .fc-dot { background: var(--success); }
+  .fc-blue .fc-dot { background: var(--secondary); }
+  .fc-purple .fc-dot { background: #8b5cf6; }
+  .flow-steps { display: flex; flex-direction: column; gap: 6px; }
+  .flow-step-item {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+  }
+  .fc-green .flow-step-item { background: #f0fdf4; color: #15803d; }
+  .fc-blue .flow-step-item { background: #f0f9ff; color: #0369a1; }
+  .fc-purple .flow-step-item { background: #f5f3ff; color: #7c3aed; }
+  .flow-step-item.highlight {
+    font-weight: 700;
+  }
+  .fc-green .flow-step-item.highlight { background: #dcfce7; }
+  .fc-blue .flow-step-item.highlight { background: #e0f2fe; }
+  .fc-purple .flow-step-item.highlight { background: #ede9fe; }
+  .flow-connector { text-align: center; font-size: 14px; color: #94a3b8; padding: 2px 0; }
+</style>
 </head>
 <body>
-<script>window.location.href='project-overview.html';</script>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-tag">内部战略文档 · 2026</div>
+  <h1>随手播 · 政府消费补贴O2O平台</h1>
+  <p>承接补贴 → 发券 → 核销 → 数据 → 申报</p>
+  <div class="header-highlight">
+    💡 核心定位：消费补贴基础设施平台，赚"通道 + 运营 + 系统"的钱
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Section 1: 平台定位 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🎯</span>
+      平台定位
+    </div>
+    <div class="pos-grid">
+      <div class="pos-no">
+        <div class="pos-tag">❌ 我们不是</div>
+        <div class="pos-item">❌ 电商平台</div>
+        <div class="pos-item">❌ 负责卖货</div>
+        <div class="pos-item">❌ 供应链主体</div>
+      </div>
+      <div class="pos-yes">
+        <div class="pos-tag">✅ 我们是</div>
+        <div class="pos-item">✅ 政府消费补贴的O2O平台</div>
+        <div class="pos-item" style="font-size:13px;font-weight:500;margin-top:8px;color:#166534;">核心：承接补贴 → 发券 → 核销 → 数据 → 申报</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: 参与方 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">👥</span>
+      参与方
+    </div>
+    <div class="grid-3" style="grid-template-columns:repeat(5,1fr);gap:14px;overflow-x:auto;">
+      <div class="participant-card p-gov">
+        <div class="p-badge">政府</div>
+        <div class="p-title">政府</div>
+        <ul class="p-list">
+          <li>提供补贴资金</li>
+          <li>区补 / 市补 / 国补</li>
+          <li>设定ROI（1:30）</li>
+          <li>审核数据 & 发放补贴</li>
+        </ul>
+      </div>
+      <div class="participant-card p-state">
+        <div class="p-badge">国资平台</div>
+        <div class="p-title">天河投资</div>
+        <ul class="p-list">
+          <li>承接采购主体</li>
+          <li>银行授信 / 垫资</li>
+          <li>作为交易主体</li>
+          <li>零售商角色</li>
+        </ul>
+      </div>
+      <div class="participant-card p-us">
+        <div class="p-badge">⭐ 我们平台</div>
+        <div class="p-title">随手播</div>
+        <ul class="p-list">
+          <li>发放消费券</li>
+          <li>搭建系统（商城+核销）</li>
+          <li>对接供应链</li>
+          <li>运营活动</li>
+          <li>数据统计 & 上报</li>
+        </ul>
+      </div>
+      <div class="participant-card p-supply">
+        <div class="p-badge">供应链</div>
+        <div class="p-title">品牌/经销商</div>
+        <ul class="p-list">
+          <li>提供商品（家电/3C/家装）</li>
+          <li>提供库存+部分流量</li>
+          <li>配合核销</li>
+          <li>提交数据</li>
+        </ul>
+      </div>
+      <div class="participant-card p-user">
+        <div class="p-badge">消费者</div>
+        <div class="p-title">消费者</div>
+        <ul class="p-list">
+          <li>领券</li>
+          <li>下单 / 到店消费</li>
+          <li>完成核销</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: O2O 核心链路 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🔄</span>
+      O2O 核心业务链路
+    </div>
+    <div class="flow-wrap">
+      <div class="flow-row">
+        <div class="flow-step">政府给额度</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step active">平台发券</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">用户领券</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">选品/下单/预约</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step active">线下核销</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">平台记录数据</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">企业申报补贴</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">政府审核打款</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: 三大核心能力 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">⚡</span>
+      平台三大核心能力
+    </div>
+    <div class="grid-3">
+      <div class="cap-card cap-1">
+        <div class="cap-icon">🎫</div>
+        <div class="cap-title">发券系统</div>
+        <div class="cap-sub">流量入口</div>
+        <ul class="cap-list">
+          <li>用户在平台领券</li>
+          <li>控制发放节奏（每周固定）</li>
+          <li>满减 / 品牌券 / 门店券</li>
+        </ul>
+        <span class="cap-essence">👉 本质：流量控制权</span>
+      </div>
+      <div class="cap-card cap-2">
+        <div class="cap-icon">✅</div>
+        <div class="cap-title">核销系统</div>
+        <div class="cap-sub">核心控制点</div>
+        <ul class="cap-list">
+          <li>消费券验证</li>
+          <li>订单绑定</li>
+          <li>门店核销</li>
+          <li>防止骗补</li>
+        </ul>
+        <span class="cap-essence">👉 本质：补贴控制权</span>
+      </div>
+      <div class="cap-card cap-3">
+        <div class="cap-icon">📊</div>
+        <div class="cap-title">数据系统</div>
+        <div class="cap-sub">政府核心需求</div>
+        <ul class="cap-list">
+          <li>订单数据 / 发票数据</li>
+          <li>SN码 / IMEI</li>
+          <li>核销数据</li>
+          <li>ROI / 核销率 / 消费金额</li>
+        </ul>
+        <span class="cap-essence">👉 本质：政府持续给额度</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5: 三大业务流 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">💹</span>
+      三大业务流
+    </div>
+    <div class="biz-flows">
+      <div class="flow-card fc-green">
+        <div class="flow-card-title"><span class="fc-dot"></span>资金流</div>
+        <div class="flow-steps">
+          <div class="flow-step-item highlight">政府补贴（后置）</div>
+          <div class="flow-connector">↓</div>
+          <div class="flow-step-item">天河投资（垫资/授信）</div>
+          <div class="flow-connector">↓</div>
+          <div class="flow-step-item highlight">支付供应商</div>
+        </div>
+      </div>
+      <div class="flow-card fc-blue">
+        <div class="flow-card-title"><span class="fc-dot"></span>货物流</div>
+        <div class="flow-steps">
+          <div class="flow-step-item">品牌</div>
+          <div class="flow-connector">↓</div>
+          <div class="flow-step-item">经销商</div>
+          <div class="flow-connector">↓</div>
+          <div class="flow-step-item">门店</div>
+          <div class="flow-connector">↓</div>
+          <div class="flow-step-item highlight">消费者</div>
+        </div>
+      </div>
+      <div class="flow-card fc-purple">
+        <div class="flow-card-title"><span class="fc-dot"></span>信息流（平台核心）</div>
+        <div class="flow-steps">
+          <div class="flow-step-item highlight">发券</div>
+          <div class="flow-connector">↓</div>
+          <div class="flow-step-item highlight">下单</div>
+          <div class="flow-connector">↓</div>
+          <div class="flow-step-item highlight">核销</div>
+          <div class="flow-connector">↓</div>
+          <div class="flow-step-item highlight">数据上报</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 6: 运营节奏 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">📅</span>
+      运营节奏（周期制打法）
+    </div>
+    <div class="week-grid">
+      <div class="week-card w1">
+        <div class="week-day">🛍️ 周一 - 周二 · 上新期</div>
+        <ul class="week-items">
+          <li>• 商家上新</li>
+          <li>• 上架补贴商品</li>
+        </ul>
+      </div>
+      <div class="week-card w2">
+        <div class="week-day">🎫 周三 · 发券日</div>
+        <ul class="week-items">
+          <li>• 10:00 发券</li>
+          <li>• 14:00 发券</li>
+          <li>• 16:00 发券</li>
+          <li>• 流量集中爆发</li>
+        </ul>
+      </div>
+      <div class="week-card w3">
+        <div class="week-day">✅ 周三 - 周日 · 转化期</div>
+        <ul class="week-items">
+          <li>• 用户核销（7天有效期）</li>
+          <li>• 推送提醒</li>
+          <li>• 门店转化</li>
+        </ul>
+      </div>
+      <div class="week-card" style="background:#f8fafc;border-color:#e2e8f0;">
+        <div class="week-day" style="color:#475569;">📋 循环 · 每周一轮</div>
+        <ul class="week-items">
+          <li>• 下一周重复执行</li>
+          <li>• 核销数据汇总</li>
+          <li>• 准备下周上新</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 7: 核心指标 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">📈</span>
+      平台核心指标
+    </div>
+    <div class="grid-4">
+      <div class="kpi-card">
+        <div class="kpi-label">核销率</div>
+        <div class="kpi-val">60-80%</div>
+        <div class="kpi-badge">最关键指标</div>
+        <div class="kpi-desc" style="margin-top:6px;">决定政府是否持续给额度</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ROI</div>
+        <div class="kpi-val">1:30</div>
+        <div class="kpi-desc">当前政府要求</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">消费金额</div>
+        <div class="kpi-val">↑</div>
+        <div class="kpi-desc">政府核心考核指标</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">核心商家数量</div>
+        <div class="kpi-val">20+</div>
+        <div class="kpi-desc">先做20家核心商家，再扩张</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 8: 盈利模式 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">💰</span>
+      盈利模式
+    </div>
+    <div style="background:#fff8e1;border:1px solid #fde68a;border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:14px;color:#92400e;">
+      ⚠️ 当前限制：抽佣空间低（&lt;3%）· 不垫资 · 供应链利润薄 &nbsp;→&nbsp; <strong>赚"通道 + 运营 + 系统"的钱</strong>
+    </div>
+    <div class="grid-3">
+      <div class="rev-card">
+        <div class="rev-num">1</div>
+        <div class="rev-body">
+          <h4>平台服务费</h4>
+          <p>按交易收取，低费率模式</p>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-num">2</div>
+        <div class="rev-body">
+          <h4>商家入驻 / 技术服务</h4>
+          <p>系统使用费</p>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-num">3</div>
+        <div class="rev-body">
+          <h4>活动资源位</h4>
+          <p>首页曝光 · 发券优先权</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 9: 核心壁垒 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🏰</span>
+      核心壁垒（必须建立）
+    </div>
+    <div class="grid-4">
+      <div class="moat-card">
+        <div class="moat-icon">🏛️</div>
+        <div class="moat-title">政府资源</div>
+        <div class="moat-desc">补贴入口</div>
+      </div>
+      <div class="moat-card">
+        <div class="moat-icon">🔐</div>
+        <div class="moat-title">核销系统</div>
+        <div class="moat-desc">控制补贴</div>
+      </div>
+      <div class="moat-card">
+        <div class="moat-icon">🏪</div>
+        <div class="moat-title">商家网络</div>
+        <div class="moat-desc">绑定供应链</div>
+      </div>
+      <div class="moat-card">
+        <div class="moat-icon">📡</div>
+        <div class="moat-title">数据能力</div>
+        <div class="moat-desc">决定政府是否持续给额度</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 10: 风险 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">⚠️</span>
+      关键风险
+    </div>
+    <div class="grid-2">
+      <div class="risk-card">
+        <div class="risk-icon">📉</div>
+        <div>
+          <div class="risk-title">核销率低</div>
+          <div class="risk-desc">→ 政府减少补贴额度，平台失去资源入口</div>
+        </div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-icon">🚫</div>
+        <div>
+          <div class="risk-title">没有流量</div>
+          <div class="risk-desc">→ 券发不出去，链路断裂</div>
+        </div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-icon">🔄</div>
+        <div>
+          <div class="risk-title">商家不依赖平台</div>
+          <div class="risk-desc">→ 平台被替代，失去供应链绑定</div>
+        </div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-icon">🔧</div>
+        <div>
+          <div class="risk-title">只做系统工具</div>
+          <div class="risk-desc">→ 没有商业价值，沦为外包方</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 11: 战略目标 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🚀</span>
+      战略方向
+    </div>
+    <div class="strategy-banner">
+      <h3>最终目标</h3>
+      <div><span class="strategy-from">区级补贴平台</span></div>
+      <div class="strategy-arrow">↓</div>
+      <div><span class="strategy-to">全国消费补贴入口平台</span></div>
+      <div class="strategy-tags">
+        <span class="strategy-tag">🏠 家电</span>
+        <span class="strategy-tag">📱 3C</span>
+        <span class="strategy-tag">🛋️ 家装</span>
+        <span class="strategy-tag">🚗 汽车</span>
+        <span class="strategy-tag">🛒 其他消费补贴</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">随手播 · 政府消费补贴O2O平台 · 内部战略文档 · 2026</div>
+
 </body>
 </html>
